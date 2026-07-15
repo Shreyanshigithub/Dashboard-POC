@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+  web-builder:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sh -c "npm install && npm run build -w @dashboard/contracts && npm run build -w @dashboard/web"
+  web:
+    build:
+      context: ./apps/web
+    ports:
+      - "8080:80"
+    depends_on:
+      web-builder:
+        condition: service_completed_successfully
+      api:
+        condition: service_started

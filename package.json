@@ -1,0 +1,19 @@
+{
+  "name": "dashboard-builder-poc",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c auto \"npm run dev -w @dashboard/api\" \"npm run dev -w @dashboard/web\"",
+    "build": "npm run build -w @dashboard/contracts && npm run build -w @dashboard/api && npm run build -w @dashboard/web",
+    "test": "npm run build -w @dashboard/contracts && npm run test -w @dashboard/api && npm run test -w @dashboard/web",
+    "typecheck": "npm run build -w @dashboard/contracts && npm run typecheck -w @dashboard/api && npm run typecheck -w @dashboard/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
